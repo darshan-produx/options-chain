@@ -265,21 +265,21 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
       </div>
 
       {/* Sticky ITM / ATM / OTM legend footer */}
-      <div className="shrink-0 flex items-center justify-center gap-5 px-4 py-3 border-t border-[#e9e9e9] bg-white">
-        <div className="flex items-center gap-[6px]">
-          <div className="w-[10px] h-[10px] rounded-[2px] bg-green-100 border border-green-300" />
+      <div className="shrink-0 flex items-center justify-around px-3 py-2 border-t border-[#e9e9e9] bg-white">
+        <div className="flex items-center gap-[5px]">
+          <div className="w-[8px] h-[8px] rounded-[2px] bg-yellow-100 border border-yellow-300 shrink-0" />
           <span className="text-[11px] font-medium text-[#636363]">ITM</span>
-          <span className="text-[11px] text-[#9e9e9e]">(In The Money)</span>
+          <span className="text-[10px] text-[#9e9e9e] whitespace-nowrap">(In The Money)</span>
         </div>
-        <div className="flex items-center gap-[6px]">
-          <div className="w-[10px] h-[10px] rounded-[2px] bg-[#1d1d1d]" />
+        <div className="flex items-center gap-[5px]">
+          <div className="w-[8px] h-[8px] rounded-[2px] bg-[#1d1d1d] shrink-0" />
           <span className="text-[11px] font-medium text-[#636363]">ATM</span>
-          <span className="text-[11px] text-[#9e9e9e]">(At The Money)</span>
+          <span className="text-[10px] text-[#9e9e9e] whitespace-nowrap">(At The Money)</span>
         </div>
-        <div className="flex items-center gap-[6px]">
-          <div className="w-[10px] h-[10px] rounded-[2px] bg-yellow-100 border border-yellow-300" />
+        <div className="flex items-center gap-[5px]">
+          <div className="w-[8px] h-[8px] rounded-[2px] bg-green-100 border border-green-300 shrink-0" />
           <span className="text-[11px] font-medium text-[#636363]">OTM</span>
-          <span className="text-[11px] text-[#9e9e9e]">(Out of The Money)</span>
+          <span className="text-[10px] text-[#9e9e9e] whitespace-nowrap">(Out of The Money)</span>
         </div>
       </div>
     </div>
