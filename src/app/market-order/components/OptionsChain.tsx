@@ -265,7 +265,7 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
       </div>
 
       {/* Sticky ITM / ATM / OTM legend footer */}
-      <div className="shrink-0 flex items-center justify-around px-3 py-2 border-t border-[#e9e9e9] bg-white">
+      <div className="shrink-0 flex items-center justify-between px-5 py-2 border-t border-[#e9e9e9] bg-white">
         <div className="flex items-center gap-[5px]">
           <div className="w-[8px] h-[8px] rounded-[2px] bg-yellow-100 border border-yellow-300 shrink-0" />
           <span className="text-[11px] font-medium text-[#636363]">ITM</span>
