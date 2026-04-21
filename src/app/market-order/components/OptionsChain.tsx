@@ -12,10 +12,9 @@ interface OptionsChainProps {
   onLtpInfo: () => void;
 }
 
-const COL_W      = 76;
-const STRIKE_W   = 88;
-const HEADER_H   = 40;
-const ATM_LINE_H = 36; // height of the floating ATM separator row
+const COL_W    = 76;
+const STRIKE_W = 88;
+const HEADER_H = 40;
 
 // Left columns — LTR array inside RTL container: last = rightmost = LTP (closest to strike)
 const LEFT_COLS: ColDef[] = [
@@ -93,7 +92,7 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
     requestAnimationFrame(() => {
       const containerH = strikeRef.current?.clientHeight ?? 400;
       const atmTop     = HEADER_H + atmInsertIdx * rowH;
-      const scrollTo   = atmTop + ATM_LINE_H / 2 - containerH / 2;
+      const scrollTo   = atmTop - containerH / 2;
       [leftRef, strikeRef, rightRef].forEach(ref => {
         if (ref.current) ref.current.scrollTop = Math.max(0, scrollTo);
       });
@@ -170,7 +169,7 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
 
         {/* ── LEFT (call) panel ── */}
         {showCall && (
-          <div ref={leftRef} className="flex-1 overflow-auto border-r border-[#e9e9e9]"
+          <div ref={leftRef} className="flex-1 overflow-auto border-r border-[#e9e9e9] scrollbar-hide"
             style={{ direction: 'rtl' }} onScroll={handleLeftScroll}>
             <div className="sticky top-0 z-10 bg-white border-b border-[#e9e9e9] flex"
               style={{ direction: 'ltr', minWidth: LEFT_TOTAL_W, height: HEADER_H }}>
@@ -180,61 +179,61 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
                 </div>
               ))}
             </div>
-            <div style={{ direction: 'ltr', minWidth: LEFT_TOTAL_W }}>
+            <div style={{ direction: 'ltr', minWidth: LEFT_TOTAL_W, position: 'relative' }}>
+              {atmInsertIdx >= 0 && (
+                <div style={{
+                  position: 'absolute', top: atmInsertIdx * rowH, left: 0, right: 0,
+                  height: 2, backgroundColor: '#1d1d1d', zIndex: 5, pointerEvents: 'none',
+                }} />
+              )}
               {rows.map((row, i) => (
-                <React.Fragment key={i}>
-                  {i === atmInsertIdx && (
-                    <div className="flex items-center" style={{ minWidth: LEFT_TOTAL_W, height: ATM_LINE_H }}>
-                      <div className="h-[2px] bg-[#1d1d1d]" style={{ width: LEFT_TOTAL_W }} />
-                    </div>
-                  )}
-                  <div
-                    className={`flex border-b border-[#f0f0f0] ${rowBg(i, atmInsertIdx, 'call')}`}
-                    style={{ minWidth: LEFT_TOTAL_W, height: rowH }}
-                  >
-                    {LEFT_COLS.map(col => (
-                      <ColCell key={col.id} col={col} row={row} prefs={prefs} />
-                    ))}
-                  </div>
-                </React.Fragment>
+                <div key={i}
+                  className={`flex border-b border-[#f0f0f0] ${rowBg(i, atmInsertIdx, 'call')}`}
+                  style={{ minWidth: LEFT_TOTAL_W, height: rowH }}
+                >
+                  {LEFT_COLS.map(col => (
+                    <ColCell key={col.id} col={col} row={row} prefs={prefs} />
+                  ))}
+                </div>
               ))}
             </div>
           </div>
         )}
 
         {/* ── STRIKE (center) panel ── */}
-        <div ref={strikeRef} className="shrink-0 overflow-y-auto overflow-x-hidden bg-[#f7f7f7]"
+        <div ref={strikeRef} className="shrink-0 overflow-y-auto overflow-x-hidden bg-[#f7f7f7] scrollbar-hide"
           style={{ width: STRIKE_W }} onScroll={handleStrikeScroll}>
           <div className="sticky top-0 z-10 bg-white border-b border-[#e9e9e9] flex items-center justify-center gap-1"
             style={{ height: HEADER_H, borderLeft: '1px solid #e9e9e9', borderRight: '1px solid #e9e9e9' }}>
             <span className="text-[12px] font-medium text-[#636363]">Strike</span>
             <ChevronUpDown />
           </div>
-          {rows.map((row, i) => (
-            <React.Fragment key={i}>
-              {i === atmInsertIdx && (
-                <div className="relative flex items-center justify-center"
-                  style={{ height: ATM_LINE_H, borderLeft: '1px solid #e9e9e9', borderRight: '1px solid #e9e9e9' }}>
-                  {/* horizontal line */}
-                  <div className="absolute left-0 right-0 h-[2px] bg-[#1d1d1d]" />
-                  {/* price pill */}
-                  <div className="relative flex items-center gap-[5px] bg-[#1d1d1d] text-white px-2.5 py-[5px] rounded-full z-10 whitespace-nowrap">
-                    <span className="text-[12px] font-bold">{atmStrike}</span>
-                    <span className={`text-[10px] font-semibold ${isPos ? 'text-green-400' : 'text-red-400'}`}>{atmChange}</span>
-                  </div>
+          <div style={{ position: 'relative' }}>
+            {atmInsertIdx >= 0 && (
+              <div style={{
+                position: 'absolute', top: atmInsertIdx * rowH, left: 0, right: 0,
+                transform: 'translateY(-50%)', zIndex: 5, pointerEvents: 'none',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <div style={{ position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: '#1d1d1d' }} />
+                <div className="relative flex items-center gap-[5px] bg-[#1d1d1d] text-white px-2.5 py-[5px] rounded-full z-10 whitespace-nowrap">
+                  <span className="text-[12px] font-bold">{atmStrike}</span>
+                  <span className={`text-[10px] font-semibold ${isPos ? 'text-green-400' : 'text-red-400'}`}>{atmChange}</span>
                 </div>
-              )}
-              <div className="flex flex-col items-center justify-center border-b border-[#f0f0f0] bg-[#f7f7f7]"
+              </div>
+            )}
+            {rows.map((row, i) => (
+              <div key={i} className="flex flex-col items-center justify-center border-b border-[#f0f0f0] bg-[#f7f7f7]"
                 style={{ height: rowH, borderLeft: '1px solid #e9e9e9', borderRight: '1px solid #e9e9e9' }}>
                 <span className="text-[13px] font-medium text-[#0e0f11]">{row.strike}</span>
               </div>
-            </React.Fragment>
-          ))}
+            ))}
+          </div>
         </div>
 
         {/* ── RIGHT (put) panel ── */}
         {showPut && (
-          <div ref={rightRef} className="flex-1 overflow-auto border-l border-[#e9e9e9]"
+          <div ref={rightRef} className="flex-1 overflow-auto border-l border-[#e9e9e9] scrollbar-hide"
             onScroll={handleRightScroll}>
             <div className="sticky top-0 z-10 bg-white border-b border-[#e9e9e9] flex"
               style={{ minWidth: RIGHT_TOTAL_W, height: HEADER_H }}>
@@ -244,15 +243,15 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
                 </div>
               ))}
             </div>
-            <div style={{ minWidth: RIGHT_TOTAL_W }}>
+            <div style={{ minWidth: RIGHT_TOTAL_W, position: 'relative' }}>
+              {atmInsertIdx >= 0 && (
+                <div style={{
+                  position: 'absolute', top: atmInsertIdx * rowH, left: 0, right: 0,
+                  height: 2, backgroundColor: '#1d1d1d', zIndex: 5, pointerEvents: 'none',
+                }} />
+              )}
               {rows.map((row, i) => (
-                <React.Fragment key={i}>
-                  {i === atmInsertIdx && (
-                    <div className="flex items-center" style={{ minWidth: RIGHT_TOTAL_W, height: ATM_LINE_H }}>
-                      <div className="h-[2px] bg-[#1d1d1d]" style={{ width: RIGHT_TOTAL_W }} />
-                    </div>
-                  )}
-                  <div
+                  <div key={i}
                     className={`flex border-b border-[#f0f0f0] ${rowBg(i, atmInsertIdx, 'put')}`}
                     style={{ minWidth: RIGHT_TOTAL_W, height: rowH }}
                   >
@@ -260,7 +259,6 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
                       <ColCell key={col.id} col={col} row={row} prefs={prefs} />
                     ))}
                   </div>
-                </React.Fragment>
               ))}
             </div>
           </div>
