@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import StatusBar from './StatusBar';
 import OptionsChain from './OptionsChain';
 import PreferenceSheet from './PreferenceSheet';
 import ExpirySheet from './ExpirySheet';
@@ -32,8 +31,6 @@ export default function MarketOrderScreen() {
 
   return (
     <div className="w-full h-full bg-white flex flex-col overflow-hidden relative">
-
-      <StatusBar />
 
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-2 shrink-0 border-b border-[#f0f0f0]">

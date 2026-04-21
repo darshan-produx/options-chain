@@ -134,25 +134,22 @@ export default function OptionsChain({ rows, atmStrike, atmChange, prefs, onLtpI
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
 
-      {/* CALL / What is LTP? / PUT label row */}
-      <div className="flex shrink-0 border-b border-[#e9e9e9] bg-white">
+      {/* CALL / What is LTP? / PUT label row — no borders, uniform style */}
+      <div className="flex shrink-0 bg-white">
         {showCall && (
-          <div className="flex-1 flex items-center justify-center h-[38px]">
-            <span className="text-[13px] font-semibold text-[#0e0f11] tracking-widest">CALL</span>
+          <div className="flex-1 flex items-center justify-center h-[34px]">
+            <span className="text-[11px] font-medium text-[#636363]">CALL</span>
           </div>
         )}
-        <div
-          className="shrink-0 flex items-center justify-center gap-[4px] h-[38px] bg-[#f7f7f7]"
-          style={{ width: STRIKE_W, borderLeft: showCall ? '1px solid #e9e9e9' : undefined, borderRight: showPut ? '1px solid #e9e9e9' : undefined }}
-        >
-          <span className="text-[10px] font-medium text-[#636363] whitespace-nowrap">What is LTP?</span>
+        <div className="shrink-0 flex items-center justify-center gap-[4px] h-[34px]" style={{ width: STRIKE_W }}>
+          <span className="text-[11px] font-medium text-[#636363] whitespace-nowrap">What is LTP?</span>
           <button onClick={onLtpInfo} className="flex items-center justify-center">
             <QuestionIcon />
           </button>
         </div>
         {showPut && (
-          <div className="flex-1 flex items-center justify-center h-[38px]">
-            <span className="text-[13px] font-semibold text-[#0e0f11] tracking-widest">PUT</span>
+          <div className="flex-1 flex items-center justify-center h-[34px]">
+            <span className="text-[11px] font-medium text-[#636363]">PUT</span>
           </div>
         )}
       </div>
